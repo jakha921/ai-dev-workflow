@@ -1,0 +1,50 @@
+{
+  "name": "django-react-saas",
+  "display_name": "Django + React SaaS",
+  "description": "Full-stack SaaS: Django REST Framework + React 19 + TypeScript + PostgreSQL",
+  "version": "1.0.0",
+  "extends": "_base",
+  "variables": {
+    "project_name": {
+      "prompt": "Название проекта (human-readable)",
+      "type": "string",
+      "default": "My SaaS"
+    },
+    "project_slug": {
+      "derive_from": "project_name",
+      "type": "string"
+    },
+    "backend_port": {
+      "prompt": "Port для Django dev server",
+      "type": "integer",
+      "default": 8000
+    },
+    "frontend_port": {
+      "prompt": "Port для Vite dev server",
+      "type": "integer",
+      "default": 3000
+    },
+    "auth_method": {
+      "prompt": "Метод аутентификации",
+      "type": "choice",
+      "choices": ["jwt", "session"],
+      "default": "jwt"
+    },
+    "use_celery": {
+      "prompt": "Celery + Redis для фоновых задач?",
+      "type": "boolean",
+      "default": false
+    },
+    "use_websockets": {
+      "prompt": "WebSocket support (Django Channels)?",
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "post_create": [
+    "cd backend && uv sync",
+    "cd frontend && npm install",
+    "cd backend && uv run python manage.py migrate",
+    "git init && git add -A && git commit -m 'feat: инициализация проекта из шаблона django-react-saas'"
+  ]
+}

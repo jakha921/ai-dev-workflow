@@ -1,0 +1,32 @@
+import { createBrowserRouter, Navigate } from "react-router-dom";
+import { useAuthStore } from "@/store/auth";
+
+function PrivateRoute({ children }: { children: React.ReactNode }) {
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
+}
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: (
+      <PrivateRoute>
+        <div className="p-8">
+          <h1 className="text-2xl font-bold">{{ project_name }}</h1>
+          <p className="text-gray-600 mt-2">Добавь свои страницы в src/features/</p>
+        </div>
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/login",
+    element: (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow">
+          <h2 className="text-3xl font-bold text-center">{{ project_name }}</h2>
+          <p className="text-center text-gray-500">Добавь компонент LoginForm в src/features/auth/</p>
+        </div>
+      </div>
+    ),
+  },
+]);

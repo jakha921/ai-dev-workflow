@@ -1,0 +1,32 @@
+{
+  "name": "cli-tool",
+  "display_name": "Python CLI Tool",
+  "description": "Python CLI с click + typer. Тесты с pytest. Публикация на PyPI.",
+  "version": "1.0.0",
+  "extends": "_base",
+  "variables": {
+    "project_name": {
+      "prompt": "Название CLI инструмента",
+      "type": "string",
+      "default": "My CLI Tool"
+    },
+    "project_slug": {
+      "derive_from": "project_name",
+      "type": "string"
+    },
+    "cli_command": {
+      "prompt": "Команда CLI (как вызывать в терминале)",
+      "type": "string",
+      "default": "mytool"
+    },
+    "description": {
+      "prompt": "Описание инструмента (одна строка)",
+      "type": "string",
+      "default": "A useful command-line tool"
+    }
+  },
+  "post_create": [
+    "uv sync",
+    "git init && git add -A && git commit -m 'feat: инициализация CLI инструмента'"
+  ]
+}

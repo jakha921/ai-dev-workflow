@@ -1,0 +1,53 @@
+[project]
+name = "{{ python_module }}"
+version = "0.1.0"
+description = "{{ project_name }} — Django REST API"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1",
+    "djangorestframework>=3.15",
+    "django-cors-headers>=4.4",
+    "django-environ>=0.11",
+    "djangorestframework-simplejwt>=5.3",
+    "dj-database-url>=2.2",
+    "gunicorn>=22.0",
+    "psycopg[binary]>=3.2",
+    "pillow>=11.0",
+{% if use_celery %}
+    "celery>=5.4",
+    "django-celery-results>=2.5",
+    "redis>=5.1",
+{% endif %}
+{% if use_websockets %}
+    "channels>=4.1",
+    "daphne>=4.1",
+{% endif %}
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-django>=4.9",
+    "pytest-cov>=6.0",
+    "factory-boy>=3.3",
+    "mypy>=1.13",
+    "django-stubs>=5.1",
+    "djangorestframework-stubs>=3.15",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.development"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+addopts = "--reuse-db"
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.development"

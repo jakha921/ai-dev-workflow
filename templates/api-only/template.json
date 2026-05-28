@@ -1,0 +1,39 @@
+{
+  "name": "api-only",
+  "display_name": "Django REST API",
+  "description": "API-only: Django REST Framework без frontend. Идеально для микросервисов и интеграций.",
+  "version": "1.0.0",
+  "extends": "_base",
+  "variables": {
+    "project_name": {
+      "prompt": "Название API (human-readable)",
+      "type": "string",
+      "default": "My API"
+    },
+    "project_slug": {
+      "derive_from": "project_name",
+      "type": "string"
+    },
+    "backend_port": {
+      "prompt": "Port для Django dev server",
+      "type": "integer",
+      "default": 8000
+    },
+    "auth_method": {
+      "prompt": "Метод аутентификации",
+      "type": "choice",
+      "choices": ["jwt", "token", "session"],
+      "default": "jwt"
+    },
+    "use_celery": {
+      "prompt": "Celery + Redis для фоновых задач?",
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "post_create": [
+    "cd backend && uv sync",
+    "cd backend && uv run python manage.py migrate",
+    "git init && git add -A && git commit -m 'feat: инициализация API проекта'"
+  ]
+}

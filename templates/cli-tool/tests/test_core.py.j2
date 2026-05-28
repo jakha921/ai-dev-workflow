@@ -1,0 +1,24 @@
+"""Tests for {{ project_name }} core logic."""
+
+from click.testing import CliRunner
+
+from src.cli import cli
+from src.core import process
+
+
+def test_process_basic():
+    result = process("hello")
+    assert "hello" in result
+
+
+def test_process_verbose(capsys):
+    process("test", verbose=True)
+    captured = capsys.readouterr()
+    assert "test" in captured.out
+
+
+def test_cli_run():
+    runner = CliRunner()
+    result = runner.invoke(cli, ["run", "hello"])
+    assert result.exit_code == 0
+    assert "hello" in result.output

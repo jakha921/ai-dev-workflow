@@ -1,0 +1,24 @@
+"""{{ project_name }} CLI entry point."""
+
+import click
+
+from .core import process
+
+
+@click.group()
+@click.version_option()
+def cli() -> None:
+    """{{ description }}"""
+
+
+@cli.command()
+@click.argument("input")
+@click.option("--verbose", "-v", is_flag=True, help="Подробный вывод")
+def run(input: str, verbose: bool) -> None:
+    """Запустить основную обработку."""
+    result = process(input, verbose=verbose)
+    click.echo(result)
+
+
+if __name__ == "__main__":
+    cli()

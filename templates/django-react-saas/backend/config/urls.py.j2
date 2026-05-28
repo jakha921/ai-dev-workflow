@@ -1,0 +1,21 @@
+"""URL configuration for {{ project_name }}."""
+
+from django.contrib import admin
+from django.urls import include, path
+
+{% if auth_method == 'jwt' %}
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+{% endif %}
+
+api_v1 = [
+    path("accounts/", include("apps.accounts.urls")),
+{% if auth_method == 'jwt' %}
+    path("auth/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
+    path("auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+{% endif %}
+]
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/v1/", include(api_v1)),
+]

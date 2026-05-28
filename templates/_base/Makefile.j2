@@ -1,0 +1,69 @@
+.PHONY: dev test lint build clean
+
+{% if template_type == 'django-react-saas' %}
+dev:
+	@echo "Starting backend and frontend..."
+	@make -j2 dev-backend dev-frontend
+
+dev-backend:
+	cd backend && uv run python manage.py runserver {{ backend_port }}
+
+dev-frontend:
+	cd frontend && npm run dev
+
+test:
+	cd backend && uv run pytest -v
+	cd frontend && npm test
+
+lint:
+	cd backend && uv run ruff check --fix . && uv run mypy .
+	cd frontend && npm run lint
+
+build:
+	cd frontend && npm run build
+	cd backend && uv run python manage.py collectstatic --noinput
+
+{% elif template_type == 'api-only' %}
+dev:
+	cd backend && uv run python manage.py runserver {{ backend_port }}
+
+test:
+	cd backend && uv run pytest -v
+
+lint:
+	cd backend && uv run ruff check --fix . && uv run mypy .
+
+build:
+	cd backend && uv run python manage.py collectstatic --noinput
+
+{% elif template_type == 'landing-page' %}
+dev:
+	npm run dev
+
+test:
+	npm test
+
+lint:
+	npm run lint
+
+build:
+	npm run build
+
+{% elif template_type == 'cli-tool' %}
+dev:
+	uv run {{ python_module }} --help
+
+test:
+	uv run pytest -v
+
+lint:
+	uv run ruff check --fix . && uv run mypy .
+
+build:
+	uv build
+
+{% endif %}
+clean:
+	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
+	find . -name "*.pyc" -delete 2>/dev/null || true
+	rm -rf dist/ build/ *.egg-info/ .pytest_cache/ htmlcov/ 2>/dev/null || true

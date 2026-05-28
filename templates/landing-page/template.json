@@ -1,0 +1,32 @@
+{
+  "name": "landing-page",
+  "display_name": "Landing Page",
+  "description": "React + Vite + Tailwind landing page / marketing site. Без backend.",
+  "version": "1.0.0",
+  "extends": "_base",
+  "variables": {
+    "project_name": {
+      "prompt": "Название продукта",
+      "type": "string",
+      "default": "My Product"
+    },
+    "project_slug": {
+      "derive_from": "project_name",
+      "type": "string"
+    },
+    "tagline": {
+      "prompt": "Короткий слоган (одна строка)",
+      "type": "string",
+      "default": "The best product for your needs"
+    },
+    "primary_color": {
+      "prompt": "Основной цвет (Tailwind класс, напр. indigo)",
+      "type": "string",
+      "default": "indigo"
+    }
+  },
+  "post_create": [
+    "npm install",
+    "git init && git add -A && git commit -m 'feat: инициализация landing page'"
+  ]
+}

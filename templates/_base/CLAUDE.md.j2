@@ -1,0 +1,58 @@
+# {{ project_name }}
+
+> Проект создан из шаблона `{{ template_display_name }}`.
+
+## Quick Start
+
+{% if template_type == 'django-react-saas' %}
+```bash
+# Backend (port {{ backend_port }})
+cd backend && uv run python manage.py runserver
+
+# Frontend (port {{ frontend_port }})
+cd frontend && npm run dev
+```
+{% elif template_type == 'api-only' %}
+```bash
+cd backend && uv run python manage.py runserver {{ backend_port }}
+```
+{% elif template_type == 'landing-page' %}
+```bash
+npm run dev
+```
+{% elif template_type == 'cli-tool' %}
+```bash
+uv run {{ python_module }} --help
+```
+{% endif %}
+
+## Команды разработки
+
+```bash
+make dev      # Запустить dev сервер(а)
+make test     # Запустить тесты
+make lint     # Линтинг
+make build    # Сборка
+```
+
+## Глобальные правила Claude Code
+
+Этот проект следует глобальным правилам:
+- Python: `~/.claude/rules/python.md`
+- TypeScript: `~/.claude/rules/typescript.md`
+- Git: `~/.claude/rules/git.md`
+- Security: `~/.claude/rules/security.md`
+
+## Workflow
+
+```
+/brainstorm → /spec → /contract → /plan → /dev или /team → /review → /verify → /pr
+```
+
+| Задача | Команда |
+|--------|---------|
+| Новая фича (1 слой) | `/dev` |
+| Full-stack фича | `/team фича` |
+| Баг-расследование | `/team дебаггинг` |
+| Pre-deploy ревью | `/team код-ревью` |
+| TDD задача | `/tdd` |

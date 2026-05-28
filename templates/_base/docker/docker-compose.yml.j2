@@ -1,0 +1,72 @@
+services:
+{% if template_type in ('django-react-saas', 'api-only') %}
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "{{ backend_port }}:{{ backend_port }}"
+    volumes:
+      - ./backend:/app
+    environment:
+      - SECRET_KEY=${SECRET_KEY}
+      - DEBUG=${DEBUG:-True}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///db.sqlite3}
+    depends_on:
+      - db
+{% if use_celery is defined and use_celery %}
+      - redis
+{% endif %}
+    command: uv run python manage.py runserver 0.0.0.0:{{ backend_port }}
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: {{ python_module }}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+{% if use_celery is defined and use_celery %}
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  celery:
+    build:
+      context: ./backend
+    volumes:
+      - ./backend:/app
+    environment:
+      - SECRET_KEY=${SECRET_KEY}
+      - DATABASE_URL=${DATABASE_URL}
+      - CELERY_BROKER_URL=redis://redis:6379/0
+    depends_on:
+      - backend
+      - redis
+    command: uv run celery -A config worker -l info
+
+{% endif %}
+{% endif %}
+{% if template_type == 'django-react-saas' %}
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "{{ frontend_port }}:{{ frontend_port }}"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:{{ backend_port }}/api
+
+{% endif %}
+{% if template_type in ('django-react-saas', 'api-only') %}
+volumes:
+  postgres_data:
+{% endif %}
